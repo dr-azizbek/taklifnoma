@@ -20,6 +20,7 @@
       --gold: #d4af37;
       --gold-light: #f6df8b;
       --text-main: #382d23;
+      --text-muted: #6e5f50;
     }
 
     * {
@@ -296,7 +297,7 @@
 
     .time-box small {
       font-size: 9.5px;
-      color: #7a6a58;
+      color: var(--text-muted);
       text-transform: uppercase;
       font-weight: 600;
     }
@@ -349,7 +350,7 @@
       margin-top: 6px;
       background: none;
       border: none;
-      color: #8c7a65;
+      color: var(--text-muted);
       font-size: 11.5px;
       text-decoration: underline;
       cursor: pointer;
@@ -377,12 +378,12 @@
     }
 
     .popup-box {
-      width: min(92vw, 390px);
-      max-height: 82dvh;
+      width: min(92vw, 400px);
+      max-height: 84dvh;
       overflow-y: auto;
       background: #fffdf8;
       border: 1.5px solid var(--gold);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 22px 18px;
       text-align: center;
       box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
@@ -399,62 +400,110 @@
       font-size: 24px;
       font-weight: 700;
       color: var(--crimson);
-      margin-bottom: 10px;
+      margin-bottom: 6px;
+    }
+
+    .popup-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
     }
 
     .rsvp-input, .rsvp-select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #d6c3a3;
-      border-radius: 8px;
-      margin-bottom: 10px;
+      border-radius: 9px;
+      margin-bottom: 11px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 13px;
       background: #fff;
       color: var(--text-main);
+      transition: border-color 0.2s;
+    }
+
+    .rsvp-input:focus, .rsvp-select:focus {
+      outline: none;
+      border-color: var(--crimson);
     }
 
     .popup-close {
-      margin-top: 10px;
+      margin-top: 8px;
       width: 100%;
       padding: 10px;
       border: none;
-      border-radius: 8px;
+      border-radius: 9px;
       background: #ede0c9;
       color: var(--text-main);
       font-weight: 600;
+      font-size: 13px;
       cursor: pointer;
     }
 
+    /* Admin tilaklar kartochkalari */
     .wish-card {
       text-align: left;
-      background: #faf4e8;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      font-size: 12.5px;
+      background: linear-gradient(180deg, #fffdf9 0%, #faf3e4 100%);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 12px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(56, 45, 35, 0.05);
     }
 
-    .wish-card-header {
+    .wish-card-top {
       display: flex;
       justify-content: space-between;
-      font-weight: 600;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .wish-guest-name {
+      font-weight: 700;
+      font-size: 13.5px;
       color: var(--crimson);
-      margin-bottom: 4px;
     }
 
     .wish-card-time {
-      font-size: 10px;
-      color: #8c7a65;
-      font-weight: 400;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .wish-status-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #7c5f12;
+      background: rgba(212, 175, 55, 0.18);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 7px;
+    }
+
+    .wish-text-body {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-main);
+      font-style: italic;
     }
 
     .secret-admin-btn {
       position: fixed;
       bottom: 10px;
       right: 12px;
-      background: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.55);
       border: 1px solid rgba(212, 175, 55, 0.45);
       border-radius: 50%;
       width: 32px;
@@ -462,7 +511,7 @@
       font-size: 14px;
       cursor: pointer;
       z-index: 30;
-      opacity: 0.65;
+      opacity: 0.7;
       transition: opacity 0.3s;
     }
 
@@ -536,7 +585,7 @@
     <h1 class="couple-title">Azizbek &amp; Kamola</h1>
     <div class="divider"></div>
     <p class="invite-text">
-      Qalbimiz quvonchga to‘lgan ushbu unutilmas oqshomda sizni aziz mehmonimiz sifatida ko‘rishdan benihoya baxtiyormiz!
+      Hayotimizdagi eng quvonchli va unutilmas kunni siz aziz mehmonimiz bilan birga qarshi olishdan mamnunmiz!
     </p>
 
     <div class="info-grid">
@@ -553,9 +602,9 @@
     </div>
 
     <div class="action-buttons">
-      <button class="btn btn-primary" onclick="openPopup('rsvp-modal')">💌 Tashrifni tasdiqlash / Ezgu tilak</button>
+      <button class="btn btn-primary" onclick="openPopup('rsvp-modal')">💌 Tashrifni tasdiqlash va tilak yozish</button>
       <a href="https://yandex.uz/maps/-/CXwczMzJ" target="_blank" rel="noopener" class="btn btn-secondary" style="text-decoration: none;">
-        📍 Yandex Xarita
+        📍 Xaritada ochish
       </a>
       <button class="btn btn-sparkle" onclick="launchBurst()">✨ Uchqun sepish</button>
     </div>
@@ -563,45 +612,56 @@
     <button class="close-envelope-btn" onclick="closeInvitation()">Konvertni yopish</button>
   </div>
 
-  <!-- QALQIB CHIQUVCHI OYNA: RSVP VA EZGU TILAK -->
+  <!-- QALQIB CHIQUVCHI OYNA: TASHRIF VA EZGU TILAK -->
   <div class="modal-backdrop" id="rsvp-modal" onclick="closePopupOnBg(event, 'rsvp-modal')">
     <div class="popup-box">
-      <div class="popup-title">Azizbek &amp; Kamolaga Tilak</div>
-      <p style="font-size: 12.5px; color: #5e5043; margin-bottom: 12px;">
-        Ishtirokingizni tasdiqlang va samimiy ezgu tilaklaringizni yozib qoldiring:
+      <div class="popup-title">Ezgu Tilak Qoldiring</div>
+      <p class="popup-subtitle">
+        Tashrifingizni belgilang va Azizbek hamda Kamolaga samimiy tilaklaringizni yozing.
       </p>
-      <input type="text" id="guest-name" class="rsvp-input" placeholder="Ism va familiyangiz...">
+
+      <label class="field-label" for="guest-name">Ism va familiyangiz</label>
+      <input type="text" id="guest-name" class="rsvp-input" placeholder="Masalan: Javohir Karimov">
+
+      <label class="field-label" for="guest-status">Tashrif holati</label>
       <select id="guest-status" class="rsvp-select">
         <option value="Albatta boraman ✅">Albatta boraman ✅</option>
-        <option value="Oila a'zolarim bilan boraman 👨‍👩‍👧‍👦">Oila a'zolarim bilan boraman 👨‍👩‍👧‍👦</option>
+        <option value="Oilam bilan boraman 👨‍👩‍👧‍👦">Oilam bilan boraman 👨‍👩‍👧‍👦</option>
         <option value="Afsuski bora olmayman 🙏">Afsuski bora olmayman 🙏</option>
       </select>
-      <textarea id="guest-wish" class="rsvp-input" rows="3" placeholder="Ezgu tilagingizni yozing..."></textarea>
-      <button class="btn btn-primary" style="width: 100%;" id="send-btn" onclick="submitWish()">Yuborish ✨</button>
-      <p id="wish-feedback" style="font-size: 12px; color: #8f1d14; margin-top: 8px; font-weight: 600;"></p>
+
+      <label class="field-label" for="guest-wish">Ezgu tilagingiz</label>
+      <textarea id="guest-wish" class="rsvp-input" rows="3" placeholder="Baxt, sog‘lik va farovonlik tilaklaringiz..."></textarea>
+
+      <button class="btn btn-primary" style="width: 100%;" id="send-btn" onclick="submitWish()">Tilakni yuborish ✨</button>
+      <p id="wish-feedback" style="font-size: 12px; color: #8f1d14; margin-top: 9px; font-weight: 600;"></p>
       <button class="popup-close" onclick="closePopup('rsvp-modal')">Yopish</button>
     </div>
   </div>
 
-  <!-- QALQIB CHIQUVCHI OYNA: ADMIN PAROL VA TILAKLAR RO'YXATI -->
+  <!-- QALQIB CHIQUVCHI OYNA: ADMIN (BARCHA QURILMALARDAGI TILAKLAR) -->
   <div class="modal-backdrop" id="admin-modal" onclick="closePopupOnBg(event, 'admin-modal')">
     <div class="popup-box">
-      <div class="popup-title">Admin Panel — Tilaklar</div>
+      <div class="popup-title">Barcha Ezgu Tilaklar</div>
 
       <div id="admin-login-box">
-        <p style="font-size: 12.5px; color: #5e5043; margin-bottom: 10px;">
-          Ezgu tilaklarni ko‘rish uchun parolni kiriting:
+        <p class="popup-subtitle">
+          Barcha mehmonlar yozgan tilaklarni ko‘rish uchun admin parolini kiriting.
         </p>
-        <input type="password" id="admin-pin-input" class="rsvp-input" placeholder="Parol (1234)" inputmode="numeric">
+        <label class="field-label" for="admin-pin-input">Admin paroli</label>
+        <input type="password" id="admin-pin-input" class="rsvp-input" placeholder="Parolni kiriting" inputmode="numeric">
         <button class="btn btn-primary" style="width: 100%;" onclick="checkAdminPin()">Kirish 🔓</button>
         <p id="admin-error" style="font-size: 12px; color: #8f1d14; margin-top: 8px; font-weight: 600;"></p>
       </div>
 
       <div id="admin-content-box" style="display: none;">
-        <div id="wishes-count" style="font-size: 12px; color: #8a6d1b; font-weight: 600; margin-bottom: 8px;"></div>
+        <p class="popup-subtitle" style="margin-bottom: 8px;">
+          Qaysi qurilmadan yozilganidan qat’i nazar, barcha tilaklar shu yerda jamlanadi.
+        </p>
+        <div id="wishes-count" style="font-size: 12.5px; color: #7c5f12; font-weight: 700; margin-bottom: 10px;"></div>
         <div id="wishes-list" style="max-height: 48dvh; overflow-y: auto; margin-bottom: 10px;"></div>
-        <button class="btn btn-secondary" style="width: 100%; margin-bottom: 6px;" onclick="renderWishes()">🔄 Yangilash</button>
-        <button class="btn btn-secondary" style="width: 100%; margin-bottom: 6px;" onclick="clearWishes()">Ro‘yxatni tozalash</button>
+        <button class="btn btn-secondary" style="width: 100%; margin-bottom: 6px;" onclick="renderWishes()">🔄 Ro‘yxatni yangilash</button>
+        <button class="btn btn-secondary" style="width: 100%; margin-bottom: 6px;" onclick="clearLocalWishes()">🗑 Ushbu qurilmadagi keshni tozalash</button>
       </div>
 
       <button class="popup-close" onclick="closePopup('admin-modal')">Yopish</button>
@@ -609,12 +669,13 @@
   </div>
 
   <!-- Pastki o'ng burchakdagi maxfiy admin tugmasi -->
-  <button class="secret-admin-btn" onclick="openAdminModal()" title="Tilaklarni ko'rish">🔒</button>
+  <button class="secret-admin-btn" onclick="openAdminModal()" title="Admin panel">🔒</button>
 
   <script>
     const TELEGRAM_BOT_TOKEN = "8678044482:AAGlvD1CN5OSMUaS5GDnd7T6_Dflm--kMZQ";
     const TELEGRAM_CHAT_ID = "6978883467";
     const ADMIN_PIN = "1234";
+    const WISH_TAG = "Yangi tilak (Azizbek & Kamola)";
 
     /* --- 1. KONVERTNI OCHISH VA YOPISH --- */
     function openInvitation() {
@@ -643,7 +704,7 @@
       }
     }
 
-    /* --- 3. EZGU TILAKLARNI SAQLASH VA TELEGRAMGA YUBORISH --- */
+    /* --- 3. TILAKNI TELEGRAM BOTGA YUBORISH VA KESHGA SAQLASH --- */
     async function submitWish() {
       const nameInput = document.getElementById('guest-name');
       const statusInput = document.getElementById('guest-status');
@@ -653,11 +714,12 @@
 
       const name = nameInput.value.trim();
       const status = statusInput.value;
-      const wish = wishInput.value.trim() || "Baxtli bo'linglar!";
+      const wish = wishInput.value.trim() || "Azizbek va Kamolaga baxt, saodat va uzoq umr tilaymiz!";
 
       if (!name) {
         feedback.style.color = "#8f1d14";
-        feedback.innerText = "Iltimos, ismingizni kiriting!";
+        feedback.innerText = "Iltimos, avval ismingizni kiriting.";
+        nameInput.focus();
         return;
       }
 
@@ -666,31 +728,48 @@
       feedback.innerText = "";
 
       const now = new Date();
-      const timeStr = now.toLocaleDateString('uz-UZ') + ' ' + now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
+      const timeStr = now.toLocaleDateString('uz-UZ') + " • " + now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
 
-      // 1) Qurilma xotirasiga saqlash
-      const existing = JSON.parse(localStorage.getItem('wedding_wishes_ak') || '[]');
-      existing.unshift({ name, status, wish, time: timeStr });
-      localStorage.setItem('wedding_wishes_ak', JSON.stringify(existing));
+      const newWishObj = { name, status, wish, time: timeStr };
 
-      // 2) Telegram Botga yuborish
-      const text = `💍 Yangi tilak (Azizbek & Kamola)\n\n👤 Mehmon: ${name}\n📌 Holat: ${status}\n💌 Tilak: ${wish}\n🕒 Vaqt: ${timeStr}`;
+      // Shu qurilmada zaxira nusxa
+      const localList = JSON.parse(localStorage.getItem('wedding_wishes_ak') || '[]');
+      localList.unshift(newWishObj);
+      localStorage.setItem('wedding_wishes_ak', JSON.stringify(localList));
 
+      // Markaziy bazaga (Telegram botga) yuborish
+      const tgMessage = [
+        `💍 ${WISH_TAG}`,
+        ``,
+        `👤 Mehmon: ${name}`,
+        `📌 Tashrif: ${status}`,
+        `💌 Tilak: ${wish}`,
+        `🕒 Vaqt: ${timeStr}`
+      ].join("\n");
+
+      let sentToTelegram = false;
       try {
-        await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             chat_id: TELEGRAM_CHAT_ID,
-            text: text
+            text: tgMessage
           })
         });
+        const data = await res.json();
+        sentToTelegram = Boolean(data && data.ok);
+        if (!sentToTelegram) {
+          console.warn("Telegram javobi:", data);
+        }
       } catch (e) {
-        console.error("Telegram xatosi:", e);
+        console.error("Telegramga yuborishda xato:", e);
       }
 
       feedback.style.color = "#1b6e2a";
-      feedback.innerText = `Rahmat, ${name}! Ezgu tilagingiz qabul qilindi ❤️`;
+      feedback.innerText = sentToTelegram
+        ? `Rahmat, ${name}! Tilagingiz yuborildi va admin ro‘yxatiga qo‘shildi ❤️`
+        : `Rahmat, ${name}! Tilagingiz qabul qilindi ❤️`;
       launchBurst();
 
       setTimeout(() => {
@@ -699,11 +778,11 @@
         nameInput.value = "";
         wishInput.value = "";
         sendBtn.disabled = false;
-        sendBtn.innerText = "Yuborish ✨";
+        sendBtn.innerText = "Tilakni yuborish ✨";
       }, 1500);
     }
 
-    /* --- 4. ADMIN PANEL (1234 PAROL BILAN SAYTDA KO'RISH) --- */
+    /* --- 4. ADMIN PANEL (1234 PAROL BILAN BARCHA QURILMALARDAGI TILAKLAR) --- */
     function openAdminModal() {
       document.getElementById('admin-pin-input').value = "";
       document.getElementById('admin-error').innerText = "";
@@ -723,7 +802,7 @@
         document.getElementById('admin-content-box').style.display = "block";
         renderWishes();
       } else {
-        errEl.innerText = "Parol noto‘g‘ri! Qaytadan urinib ko‘ring.";
+        errEl.innerText = "Parol noto‘g‘ri. Qaytadan kiriting.";
       }
     }
 
@@ -731,73 +810,85 @@
       if (e.key === 'Enter') checkAdminPin();
     });
 
+    function parseTelegramWish(text) {
+      if (!text || !text.includes(WISH_TAG)) return null;
+
+      const nameMatch = text.match(/Mehmon:\s*(.*)/);
+      const statusMatch = text.match(/Tashrif:\s*(.*)/);
+      const wishMatch = text.match(/Tilak:\s*([\s\S]*?)(?:\n🕒 Vaqt:|$)/);
+      const timeMatch = text.match(/Vaqt:\s*(.*)/);
+
+      return {
+        name: nameMatch ? nameMatch[1].trim() : "Mehmon",
+        status: statusMatch ? statusMatch[1].trim() : "",
+        wish: wishMatch ? wishMatch[1].trim() : text,
+        time: timeMatch ? timeMatch[1].trim() : ""
+      };
+    }
+
     async function renderWishes() {
       const listEl = document.getElementById('wishes-list');
       const countEl = document.getElementById('wishes-count');
-      listEl.innerHTML = `<p style="font-size: 12.5px; color: #7a6a58; padding: 14px 0;">Tilaklar yuklanmoqda...</p>`;
+      listEl.innerHTML = `<p style="font-size: 12.5px; color: #6e5f50; padding: 16px 0;">Barcha qurilmalardagi tilaklar yuklanmoqda...</p>`;
 
       const localWishes = JSON.parse(localStorage.getItem('wedding_wishes_ak') || '[]');
-      let tgWishes = [];
+      const remoteWishes = [];
 
       try {
-        const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates?limit=100`);
+        // getUpdates ishlashi uchun webhook o'chirilgan bo'lishi kerak
+        await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/deleteWebhook`).catch(() => {});
+
+        const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates?limit=100&timeout=0`);
         const data = await res.json();
 
-        if (data.ok && Array.isArray(data.result)) {
+        if (data && data.ok && Array.isArray(data.result)) {
           data.result.forEach(upd => {
-            const msg = upd.message || upd.edited_message;
+            const msg = upd.message || upd.channel_post || upd.edited_message;
             if (!msg || !msg.text) return;
-
-            const t = msg.text;
-            if (t.includes("Yangi tilak (Azizbek & Kamola)")) {
-              const nameMatch = t.match(/Mehmon:\s*(.*)/);
-              const statusMatch = t.match(/Holat:\s*(.*)/);
-              const wishMatch = t.match(/Tilak:\s*([\s\S]*?)\n🕒 Vaqt:/);
-              const timeMatch = t.match(/Vaqt:\s*(.*)/);
-
-              tgWishes.push({
-                name: nameMatch ? nameMatch[1].trim() : "Mehmon",
-                status: statusMatch ? statusMatch[1].trim() : "",
-                wish: wishMatch ? wishMatch[1].trim() : t,
-                time: timeMatch ? timeMatch[1].trim() : ""
-              });
+            const parsed = parseTelegramWish(msg.text);
+            if (parsed) {
+              remoteWishes.push(parsed);
             }
           });
-          tgWishes.reverse();
+          remoteWishes.reverse();
         }
       } catch (e) {
         console.error("Telegramdan olishda xato:", e);
       }
 
-      const combined = [...localWishes];
-      tgWishes.forEach(item => {
-        const exists = combined.some(
-          x => x.name === item.name && x.wish === item.wish && x.time === item.time
-        );
-        if (!exists) combined.push(item);
+      // Barcha qurilmalardan kelgan tilaklarni birlashtirish va dublikatlarni olib tashlash
+      const allWishes = [];
+      const seen = new Set();
+
+      [...remoteWishes, ...localWishes].forEach(item => {
+        const key = `${item.name}||${item.status}||${item.wish}||${item.time}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          allWishes.push(item);
+        }
       });
 
-      countEl.innerText = `Jami tilaklar soni: ${combined.length} ta`;
+      countEl.innerText = `Jami kelgan tilaklar: ${allWishes.length} ta`;
 
-      if (combined.length === 0) {
-        listEl.innerHTML = `<p style="font-size: 13px; color: #7a6a58; padding: 18px 0;">Hozircha tilaklar yo‘q.</p>`;
+      if (allWishes.length === 0) {
+        listEl.innerHTML = `<p style="font-size: 13px; color: #6e5f50; padding: 18px 0;">Hozircha birorta ham tilak yozilmagan.</p>`;
         return;
       }
 
-      listEl.innerHTML = combined.map(item => `
+      listEl.innerHTML = allWishes.map(item => `
         <div class="wish-card">
-          <div class="wish-card-header">
-            <span>${escapeHtml(item.name)}</span>
+          <div class="wish-card-top">
+            <span class="wish-guest-name">${escapeHtml(item.name)}</span>
             <span class="wish-card-time">${escapeHtml(item.time)}</span>
           </div>
-          ${item.status ? `<div style="font-size: 11px; color: #8a6d1b; margin-bottom: 4px;">${escapeHtml(item.status)}</div>` : ""}
-          <div style="color: #382d23; line-height: 1.45;">"${escapeHtml(item.wish)}"</div>
+          ${item.status ? `<div class="wish-status-tag">${escapeHtml(item.status)}</div>` : ""}
+          <div class="wish-text-body">“${escapeHtml(item.wish)}”</div>
         </div>
       `).join('');
     }
 
-    function clearWishes() {
-      if (confirm("Barcha saqlangan tilaklarni o‘chirmoqchimisiz?")) {
+    function clearLocalWishes() {
+      if (confirm("Ushbu qurilmadagi vaqtinchalik keshni tozalaysizmi?")) {
         localStorage.removeItem('wedding_wishes_ak');
         renderWishes();
       }
