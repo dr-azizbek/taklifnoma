@@ -6,20 +6,20 @@
   <title>Azizbek & Kamola — Nikoh Oqshomi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-1: #f5ebd6;
-      --bg-2: #e2d0b0;
-      --env-body: #fbf4e6;
-      --env-pocket: #efe1c6;
-      --env-pocket-dark: #e6d3b1;
-      --env-flap: #f7ecd6;
+      --bg-1: #f6ede0;
+      --bg-2: #e3d1b4;
+      --env-body: #fcf6ea;
+      --env-pocket: #f0e2c8;
+      --env-pocket-dark: #e6d4b3;
+      --env-flap: #f8eed8;
       --crimson: #8f1d14;
-      --crimson-dark: #5e0f09;
+      --crimson-dark: #5c0e08;
       --gold: #d4af37;
-      --gold-light: #f5dc84;
-      --text-main: #3b3026;
+      --gold-light: #f6df8b;
+      --text-main: #382d23;
     }
 
     * {
@@ -37,7 +37,7 @@
       justify-content: center;
       align-items: center;
       background: radial-gradient(circle at 50% 35%, var(--bg-1) 0%, var(--bg-2) 100%);
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       overflow: hidden;
       padding: 16px;
       position: relative;
@@ -54,10 +54,10 @@
 
     .ambient-glow {
       position: fixed;
-      width: 280px;
-      height: 280px;
+      width: 290px;
+      height: 290px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.22), transparent 70%);
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.24), transparent 70%);
       pointer-events: none;
       animation: floatGlow 7s ease-in-out infinite alternate;
     }
@@ -84,8 +84,8 @@
       width: 100%;
       height: 100%;
       background: var(--env-body);
-      border-radius: 10px;
-      box-shadow: 0 25px 55px rgba(59, 48, 38, 0.22);
+      border-radius: 12px;
+      box-shadow: 0 25px 55px rgba(56, 45, 35, 0.22);
       transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
     }
 
@@ -94,7 +94,7 @@
       inset: 0;
       background: linear-gradient(135deg, var(--env-pocket) 50%, var(--env-pocket-dark) 50%);
       clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
-      border-radius: 0 0 10px 10px;
+      border-radius: 0 0 12px 12px;
       z-index: 3;
     }
 
@@ -120,8 +120,8 @@
       width: clamp(86px, 24vw, 104px);
       height: clamp(86px, 24vw, 104px);
       border-radius: 50%;
-      border: 1.5px dashed rgba(212, 175, 55, 0.65);
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.18), transparent 70%);
+      border: 1.5px dashed rgba(212, 175, 55, 0.7);
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.2), transparent 70%);
       z-index: 4;
       animation: spinPulse 8s linear infinite;
       transition: opacity 0.4s;
@@ -135,11 +135,11 @@
       width: clamp(62px, 17vw, 74px);
       height: clamp(62px, 17vw, 74px);
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 28%, #c42b21, var(--crimson-dark));
+      background: radial-gradient(circle at 30% 28%, #c72d22, var(--crimson-dark));
       border: 3px solid #9e1f16;
       box-shadow:
         0 10px 22px rgba(0, 0, 0, 0.35),
-        inset 0 0 12px rgba(245, 220, 132, 0.55);
+        inset 0 0 12px rgba(246, 223, 139, 0.55);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -153,9 +153,9 @@
     }
 
     .wax-initials {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-weight: 700;
-      font-size: clamp(18px, 5vw, 22px);
+      font-size: clamp(17px, 4.8vw, 21px);
       color: var(--gold-light);
       letter-spacing: 1px;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
@@ -163,13 +163,11 @@
 
     .envelope-names {
       position: absolute;
-      bottom: clamp(12px, 4vw, 20px);
+      bottom: clamp(10px, 3.5vw, 18px);
       width: 100%;
       text-align: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-weight: 700;
-      font-size: clamp(20px, 5.5vw, 26px);
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(27px, 7.2vw, 35px);
       color: var(--crimson);
       z-index: 4;
       transition: opacity 0.4s ease;
@@ -197,7 +195,7 @@
       overflow-y: auto;
       background: linear-gradient(180deg, #fffefb 0%, #fcf6ea 100%);
       border: 1.5px solid rgba(212, 175, 55, 0.55);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: clamp(22px, 5vw, 32px) clamp(16px, 4.5vw, 26px);
       text-align: center;
       box-shadow: 0 30px 70px rgba(45, 32, 18, 0.32);
@@ -213,44 +211,44 @@
       position: absolute;
       inset: 8px;
       border: 1px solid rgba(143, 29, 20, 0.16);
-      border-radius: 12px;
+      border-radius: 14px;
       pointer-events: none;
     }
 
     .badge {
       display: inline-block;
-      padding: 4px 12px;
-      background: rgba(212, 175, 55, 0.16);
+      padding: 5px 14px;
+      background: rgba(212, 175, 55, 0.18);
       color: #8a6d1b;
       border-radius: 20px;
       font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 2px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
       margin-bottom: 10px;
     }
 
     .couple-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(32px, 8.8vw, 42px);
-      font-weight: 700;
-      font-style: italic;
-      background: linear-gradient(135deg, var(--crimson) 20%, #b8860b 80%);
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(40px, 11vw, 54px);
+      font-weight: 400;
+      background: linear-gradient(135deg, var(--crimson) 20%, #b8860b 85%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      line-height: 1.15;
+      line-height: 1.18;
+      padding: 2px 4px;
     }
 
     .divider {
-      width: 75px;
+      width: 80px;
       height: 1.5px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      margin: 12px auto;
+      margin: 10px auto 14px;
     }
 
     .invite-text {
       font-size: clamp(13px, 3.5vw, 14.5px);
-      line-height: 1.6;
+      line-height: 1.65;
       color: var(--text-main);
       margin-bottom: 16px;
     }
@@ -258,7 +256,7 @@
     .info-grid {
       background: #f8efe0;
       border-radius: 12px;
-      padding: 12px;
+      padding: 12px 14px;
       margin-bottom: 14px;
       border: 1px solid rgba(212, 175, 55, 0.3);
       text-align: left;
@@ -282,7 +280,7 @@
 
     .time-box {
       background: #fff;
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      border: 1px solid rgba(212, 175, 55, 0.38);
       border-radius: 10px;
       padding: 8px 4px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
@@ -290,8 +288,8 @@
 
     .time-box span {
       display: block;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(20px, 5.5vw, 24px);
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(19px, 5.2vw, 23px);
       font-weight: 700;
       color: var(--crimson);
     }
@@ -312,10 +310,10 @@
 
     .btn {
       border: none;
-      border-radius: 10px;
-      padding: 11px 10px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: clamp(11.5px, 3.1vw, 13px);
+      border-radius: 11px;
+      padding: 12px 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(12px, 3.2vw, 13.5px);
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.2s, box-shadow 0.2s;
@@ -397,21 +395,11 @@
     }
 
     .popup-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
       font-weight: 700;
       color: var(--crimson);
       margin-bottom: 10px;
-    }
-
-    .timeline-item {
-      text-align: left;
-      padding: 8px 10px;
-      border-left: 2px solid var(--gold);
-      margin: 8px 0 8px 8px;
-      background: #faf3e6;
-      border-radius: 0 8px 8px 0;
-      font-size: 13px;
     }
 
     .rsvp-input, .rsvp-select {
@@ -420,7 +408,7 @@
       border: 1px solid #d6c3a3;
       border-radius: 8px;
       margin-bottom: 10px;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 13px;
       background: #fff;
       color: var(--text-main);
@@ -466,7 +454,7 @@
       position: fixed;
       bottom: 10px;
       right: 12px;
-      background: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.5);
       border: 1px solid rgba(212, 175, 55, 0.45);
       border-radius: 50%;
       width: 32px;
@@ -474,7 +462,7 @@
       font-size: 14px;
       cursor: pointer;
       z-index: 30;
-      opacity: 0.6;
+      opacity: 0.65;
       transition: opacity 0.3s;
     }
 
@@ -566,29 +554,16 @@
 
     <div class="action-buttons">
       <button class="btn btn-primary" onclick="openPopup('rsvp-modal')">💌 Tashrifni tasdiqlash / Ezgu tilak</button>
-      <button class="btn btn-secondary" onclick="openPopup('program-modal')">🥂 Kecha dasturi</button>
-      <button class="btn btn-sparkle" onclick="launchBurst()">✨ Uchqun sepish</button>
-      <a href="https://yandex.uz/maps/-/CXwczMzJ" target="_blank" rel="noopener" class="btn btn-secondary" style="grid-column: span 2; text-decoration: none;">
-        📍 "Marhabo" to‘yxonasi (Yandex Xarita)
+      <a href="https://yandex.uz/maps/-/CXwczMzJ" target="_blank" rel="noopener" class="btn btn-secondary" style="text-decoration: none;">
+        📍 Yandex Xarita
       </a>
+      <button class="btn btn-sparkle" onclick="launchBurst()">✨ Uchqun sepish</button>
     </div>
 
     <button class="close-envelope-btn" onclick="closeInvitation()">Konvertni yopish</button>
   </div>
 
-  <!-- 1-QALQIB CHIQUVCHI OYNA: KECHA DASTURI -->
-  <div class="modal-backdrop" id="program-modal" onclick="closePopupOnBg(event, 'program-modal')">
-    <div class="popup-box">
-      <div class="popup-title">Kecha Dasturi</div>
-      <div class="timeline-item"><strong>17:00</strong> — Mehmonlarni kutib olish va fotosessiya</div>
-      <div class="timeline-item"><strong>18:00</strong> — Kelin-kuyovning tantanali kirib kelishi</div>
-      <div class="timeline-item"><strong>19:30</strong> — Bayram dasturxoni va jonli musiqa</div>
-      <div class="timeline-item"><strong>21:00</strong> — To‘y tortini kesish marosimi</div>
-      <button class="popup-close" onclick="closePopup('program-modal')">Yopish</button>
-    </div>
-  </div>
-
-  <!-- 2-QALQIB CHIQUVCHI OYNA: RSVP VA EZGU TILAK -->
+  <!-- QALQIB CHIQUVCHI OYNA: RSVP VA EZGU TILAK -->
   <div class="modal-backdrop" id="rsvp-modal" onclick="closePopupOnBg(event, 'rsvp-modal')">
     <div class="popup-box">
       <div class="popup-title">Azizbek &amp; Kamolaga Tilak</div>
@@ -608,12 +583,11 @@
     </div>
   </div>
 
-  <!-- 3-QALQIB CHIQUVCHI OYNA: ADMIN PAROL VA TILAKLAR RO'YXATI -->
+  <!-- QALQIB CHIQUVCHI OYNA: ADMIN PAROL VA TILAKLAR RO'YXATI -->
   <div class="modal-backdrop" id="admin-modal" onclick="closePopupOnBg(event, 'admin-modal')">
     <div class="popup-box">
       <div class="popup-title">Admin Panel — Tilaklar</div>
 
-      <!-- Parol kiritish qismi -->
       <div id="admin-login-box">
         <p style="font-size: 12.5px; color: #5e5043; margin-bottom: 10px;">
           Ezgu tilaklarni ko‘rish uchun parolni kiriting:
@@ -623,10 +597,10 @@
         <p id="admin-error" style="font-size: 12px; color: #8f1d14; margin-top: 8px; font-weight: 600;"></p>
       </div>
 
-      <!-- Tilaklar ro'yxati qismi -->
       <div id="admin-content-box" style="display: none;">
         <div id="wishes-count" style="font-size: 12px; color: #8a6d1b; font-weight: 600; margin-bottom: 8px;"></div>
         <div id="wishes-list" style="max-height: 48dvh; overflow-y: auto; margin-bottom: 10px;"></div>
+        <button class="btn btn-secondary" style="width: 100%; margin-bottom: 6px;" onclick="renderWishes()">🔄 Yangilash</button>
         <button class="btn btn-secondary" style="width: 100%; margin-bottom: 6px;" onclick="clearWishes()">Ro‘yxatni tozalash</button>
       </div>
 
@@ -679,7 +653,7 @@
 
       const name = nameInput.value.trim();
       const status = statusInput.value;
-      const wish = wishInput.value.trim();
+      const wish = wishInput.value.trim() || "Baxtli bo'linglar!";
 
       if (!name) {
         feedback.style.color = "#8f1d14";
@@ -694,16 +668,16 @@
       const now = new Date();
       const timeStr = now.toLocaleDateString('uz-UZ') + ' ' + now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
 
-      // 1) Qurilma xotirasiga (saytda ko'rish uchun) saqlash
+      // 1) Qurilma xotirasiga saqlash
       const existing = JSON.parse(localStorage.getItem('wedding_wishes_ak') || '[]');
-      existing.unshift({ name, status, wish: wish || "Baxtli bo'linglar!", time: timeStr });
+      existing.unshift({ name, status, wish, time: timeStr });
       localStorage.setItem('wedding_wishes_ak', JSON.stringify(existing));
 
       // 2) Telegram Botga yuborish
-      const text = `💍 Yangi tilak (Azizbek & Kamola)\n\n👤 Mehmon: ${name}\n📌 Holat: ${status}\n💌 Tilak: ${wish || "—"}\n🕒 Vaqt: ${timeStr}`;
+      const text = `💍 Yangi tilak (Azizbek & Kamola)\n\n👤 Mehmon: ${name}\n📌 Holat: ${status}\n💌 Tilak: ${wish}\n🕒 Vaqt: ${timeStr}`;
 
       try {
-        const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -711,8 +685,6 @@
             text: text
           })
         });
-        const data = await res.json();
-        console.log("Telegram javobi:", data);
       } catch (e) {
         console.error("Telegram xatosi:", e);
       }
@@ -755,31 +727,71 @@
       }
     }
 
-    // Enter tugmasi bosilganda ham parolni tekshirish
     document.getElementById('admin-pin-input').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') checkAdminPin();
     });
 
-    function renderWishes() {
+    async function renderWishes() {
       const listEl = document.getElementById('wishes-list');
       const countEl = document.getElementById('wishes-count');
-      const wishes = JSON.parse(localStorage.getItem('wedding_wishes_ak') || '[]');
+      listEl.innerHTML = `<p style="font-size: 12.5px; color: #7a6a58; padding: 14px 0;">Tilaklar yuklanmoqda...</p>`;
 
-      countEl.innerText = `Jami tilaklar soni: ${wishes.length} ta`;
+      const localWishes = JSON.parse(localStorage.getItem('wedding_wishes_ak') || '[]');
+      let tgWishes = [];
 
-      if (wishes.length === 0) {
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates?limit=100`);
+        const data = await res.json();
+
+        if (data.ok && Array.isArray(data.result)) {
+          data.result.forEach(upd => {
+            const msg = upd.message || upd.edited_message;
+            if (!msg || !msg.text) return;
+
+            const t = msg.text;
+            if (t.includes("Yangi tilak (Azizbek & Kamola)")) {
+              const nameMatch = t.match(/Mehmon:\s*(.*)/);
+              const statusMatch = t.match(/Holat:\s*(.*)/);
+              const wishMatch = t.match(/Tilak:\s*([\s\S]*?)\n🕒 Vaqt:/);
+              const timeMatch = t.match(/Vaqt:\s*(.*)/);
+
+              tgWishes.push({
+                name: nameMatch ? nameMatch[1].trim() : "Mehmon",
+                status: statusMatch ? statusMatch[1].trim() : "",
+                wish: wishMatch ? wishMatch[1].trim() : t,
+                time: timeMatch ? timeMatch[1].trim() : ""
+              });
+            }
+          });
+          tgWishes.reverse();
+        }
+      } catch (e) {
+        console.error("Telegramdan olishda xato:", e);
+      }
+
+      const combined = [...localWishes];
+      tgWishes.forEach(item => {
+        const exists = combined.some(
+          x => x.name === item.name && x.wish === item.wish && x.time === item.time
+        );
+        if (!exists) combined.push(item);
+      });
+
+      countEl.innerText = `Jami tilaklar soni: ${combined.length} ta`;
+
+      if (combined.length === 0) {
         listEl.innerHTML = `<p style="font-size: 13px; color: #7a6a58; padding: 18px 0;">Hozircha tilaklar yo‘q.</p>`;
         return;
       }
 
-      listEl.innerHTML = wishes.map(item => `
+      listEl.innerHTML = combined.map(item => `
         <div class="wish-card">
           <div class="wish-card-header">
             <span>${escapeHtml(item.name)}</span>
-            <span class="wish-card-time">${item.time}</span>
+            <span class="wish-card-time">${escapeHtml(item.time)}</span>
           </div>
-          <div style="font-size: 11px; color: #8a6d1b; margin-bottom: 4px;">${escapeHtml(item.status)}</div>
-          <div style="color: #3b3026; line-height: 1.45;">"${escapeHtml(item.wish)}"</div>
+          ${item.status ? `<div style="font-size: 11px; color: #8a6d1b; margin-bottom: 4px;">${escapeHtml(item.status)}</div>` : ""}
+          <div style="color: #382d23; line-height: 1.45;">"${escapeHtml(item.wish)}"</div>
         </div>
       `).join('');
     }
@@ -797,7 +809,6 @@
       }[m]));
     }
 
-    // Manzil oxirida ?admin=1234 bo'lsa to'g'ridan-to'g'ri ochiladi
     if (new URLSearchParams(window.location.search).get('admin') === ADMIN_PIN) {
       window.addEventListener('load', () => {
         document.getElementById('admin-login-box').style.display = "none";
